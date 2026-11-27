@@ -1,0 +1,6 @@
+syntax = "proto3";
+
+message KeyExchange {
+  bytes public_key = 1;
+  uint32 public_key_len = 2;
+}

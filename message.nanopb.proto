@@ -1,0 +1,7 @@
+syntax = "proto3";
+import "nanopb.proto";
+
+message KeyExchange {
+  bytes public_key = 1 [(nanopb).max_size = 65, (nanopb).fixed_length = true];
+  uint32 public_key_len = 2;   // <— add this field
+}

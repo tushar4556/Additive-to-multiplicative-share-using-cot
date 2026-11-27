@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+message EncryptedBlob {
+  bytes iv  = 1;
+  bytes tag = 2;
+  bytes ct  = 3;
+}
+
+message ServerPayload {
+  EncryptedBlob e0 = 1;
+  EncryptedBlob e1 = 2;
+}

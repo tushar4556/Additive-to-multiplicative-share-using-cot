@@ -1,0 +1,14 @@
+syntax = "proto3";
+import "nanopb.proto";
+
+
+message EncryptedBlob {
+  bytes iv  = 1 [(nanopb).max_size = 12];
+  bytes tag = 2 [(nanopb).max_size = 16];
+  bytes ct  = 3 [(nanopb).max_size = 32]; // <- fits "RED" and "BLUE"
+}
+
+message ServerPayload {
+  EncryptedBlob e0 = 1;
+  EncryptedBlob e1 = 2;
+}

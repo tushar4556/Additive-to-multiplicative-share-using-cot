@@ -1,0 +1,38 @@
+cmake_minimum_required(VERSION 3.10)
+project(cot)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# Find OpenSSL
+find_package(OpenSSL REQUIRED)
+find_package(Boost REQUIRED)
+
+# Nanopb runtime directory
+set(NANOPB_DIR "/Users/tushargoyal/nanopb")
+
+add_executable(server
+    server.cpp
+    message.pb.c
+    payload.pb.c
+    payload.pb.h
+    ${NANOPB_DIR}/pb_common.c
+    ${NANOPB_DIR}/pb_decode.c
+    ${NANOPB_DIR}/pb_encode.c
+)
+
+
+target_include_directories(server PRIVATE
+    ${NANOPB_DIR}                      # pb_*.h
+    ${CMAKE_CURRENT_SOURCE_DIR}        # message.pb.h
+    ${Boost_INCLUDE_DIRS}              # <boost/asio.hpp>
+)
+
+target_link_libraries(server PRIVATE
+    OpenSSL::SSL
+    OpenSSL::Crypto
+    Boost::headers
+)
+
+add_executable(verify verify_shares.cpp)
+target_link_libraries(verify OpenSSL::Crypto)
